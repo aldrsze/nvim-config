@@ -15,3 +15,4 @@ if (Test-Path $target) {
 
 Copy-Item "$repo\.config\nvim" $target -Recurse -Force
 Write-Host "installed $target"
+Read-Host "Press Enter to close"

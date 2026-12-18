@@ -16,3 +16,4 @@ fi
 
 ln -sfn "$repo/.config/nvim" "$target"
 echo "linked $target -> $repo/.config/nvim"
+read -r -p "Press Enter to close..."
