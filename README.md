@@ -6,13 +6,11 @@ scripts that put it in place. I use both daily.
 ## Install
 
 ```bash
-git clone https://github.com/aldrsze/nvim-config.git ~/nvim-config
-~/nvim-config/scripts/setup.sh
+curl -fsSL https://raw.githubusercontent.com/aldrsze/nvim-config/main/scripts/setup.sh | bash
 ```
 
 ```powershell
-git clone https://github.com/aldrsze/nvim-config.git $HOME\nvim-config
-$HOME\nvim-config\scripts\setup.ps1
+irm https://raw.githubusercontent.com/aldrsze/nvim-config/main/scripts/setup.ps1 | iex
 ```
 
 Both are safe to run twice. Anything they replace is moved to `<name>.bak`

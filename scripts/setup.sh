@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
-# Links the neovim config into $HOME.
-set -eu
+set -euo pipefail
 
-scripts="$(cd "$(dirname "$0")" && pwd)"
-repo="$(dirname "$scripts")"
 target="$HOME/.config/nvim"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
-mkdir -p "$(dirname "$target")"
+curl -fsSL "https://github.com/aldrsze/nvim-config/archive/refs/heads/main.tar.gz" | tar -xz -C "$tmp"
 
-# Move real files out of the way, never delete your work.
-if [ -e "$target" ] && [ ! -L "$target" ]; then
+mkdir -p "$HOME/.config"
+if [ -e "$target" ] || [ -L "$target" ]; then
+    rm -rf "$target.bak"
     mv "$target" "$target.bak"
     echo "backed up $target -> $target.bak"
 fi
 
-ln -sfn "$repo/.config/nvim" "$target"
-echo "linked $target -> $repo/.config/nvim"
-read -r -p "Press Enter to close..."
+cp -r "$tmp/nvim-config-main/.config/nvim" "$target"
+echo "installed $target"
